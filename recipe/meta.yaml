@@ -16,7 +16,7 @@ build:
 
 requirements:
   host:
-    - python >=3.11
+    - python >={{ python_min }}
     - pip
     - setuptools
     - setuptools_scm
@@ -30,7 +30,7 @@ requirements:
     - pandas
     - pathos >=0.2
     - progressbar2
-    - python >=3.11
+    - python >={{ python_min }}
     - pyyaml
     - setuptools_scm
     - shapely
@@ -40,7 +40,7 @@ requirements:
 test:
   requires:
     - pip
-    - python >=3.11
+    - python >={{ python_min }}
   imports:
     - spatialist
   commands:
