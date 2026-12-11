@@ -1,5 +1,5 @@
 {% set name = "spatialist" %}
-{% set version = "0.20.2" %}
+{% set version = "0.20.3" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 957fd1f149d03d26c6c61b970dc28f0e90c486db2757404b573da776fc598fa1
+  sha256: 2b6df443871840f8d14cbf7a833ad27316f628e57d625813ccf7cf7add560b52
 
 build:
   noarch: python
