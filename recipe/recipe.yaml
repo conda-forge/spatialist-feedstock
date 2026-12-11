@@ -1,22 +1,25 @@
-{% set name = "spatialist" %}
-{% set version = "0.20.3" %}
+schema_version: 1
+
+context:
+  name: spatialist
+  version: "0.20.3"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 2b6df443871840f8d14cbf7a833ad27316f628e57d625813ccf7cf7add560b52
 
 build:
+  number: 1
   noarch: python
-  number: 0
   script: $PYTHON -m pip install . --no-deps -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - setuptools
     - setuptools_scm
@@ -30,33 +33,31 @@ requirements:
     - pandas
     - pathos >=0.2
     - progressbar2
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - pyyaml
     - setuptools_scm
     - shapely
     - sqlite
     - tblib
 
-test:
-  requires:
-    - pip
-    - python {{ python_min }}
-  imports:
-    - spatialist
-  commands:
-    - pip check
+tests:
+  - python:
+      imports:
+        - spatialist
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
-  home: https://github.com/johntruckenbrodt/spatialist
   license: MIT
-  license_family: MIT
   license_file: LICENSE.txt
   summary: A Python module for spatial data handling
-
   description: |
     This package offers functionalities for user-friendly geo data processing using GDAL and OGR.
-  doc_url: https://spatialist.readthedocs.io
-  dev_url: https://github.com/johntruckenbrodt/spatialist
+  homepage: https://github.com/johntruckenbrodt/spatialist
+  repository: https://github.com/johntruckenbrodt/spatialist
+  documentation: https://spatialist.readthedocs.io
 
 extra:
   recipe-maintainers:
